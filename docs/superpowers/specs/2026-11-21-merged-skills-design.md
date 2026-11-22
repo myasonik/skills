@@ -88,7 +88,7 @@ Python `unittest`, no network. It fails when:
 
 ### Session start
 
-The superpowers plugin injected `using-superpowers` at every Claude Code start. We add no hook and no rule in its place. Both harnesses list each skill's description and start a matching skill by themselves. On 2026-11-21 the owner called a rule that repeats this behavior an anti-pattern. `~/.codex/AGENTS.md` keeps only two facts: where the set lives, and how old names map. Unverified: whether skill use drops without the forceful reminder. The fix for a skill that does not fire is its description.
+The superpowers plugin injected `using-superpowers` at every Claude Code start. We add no hook and no rule in its place. Both harnesses list each skill's description and start a matching skill by themselves. On 2026-11-21 the owner called a rule that repeats this behavior an anti-pattern. `~/.codex/AGENTS.md` keeps one fact: where the set lives. On 2026-11-21 every repo got the new names, so no rule maps old names outside `vendor/`; each skill's last line covers the upstream text. Unverified: whether skill use drops without the forceful reminder. The fix for a skill that does not fire is its description.
 
 ### Maintenance
 

@@ -107,6 +107,14 @@ class Skills(unittest.TestCase):
             lines = [l for l in (skill / "SKILL.md").read_text().splitlines() if l.strip()]
             self.assertEqual(lines[-1], LAST_LINE, f"{skill.name}: last line")
 
+    def test_no_old_names(self):
+        old = re.compile(r"(?<![\w-])(superpowers|mattpocock-skills):[a-z]")
+        for skill in our_skills():
+            for n, line in enumerate((skill / "SKILL.md").read_text().splitlines(), 1):
+                if "Never write the upstream names" in line:
+                    continue
+                self.assertFalse(old.search(line), f"{skill.name}/SKILL.md:{n}: names an old skill; use our name (NAMES.md)")
+
     def test_vendor_paths_exist(self):
         for skill, n, path, _ in references():
             self.assertTrue(Path(path).exists(), f"{skill}/SKILL.md:{n}: {path} does not exist")

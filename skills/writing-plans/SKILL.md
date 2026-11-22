@@ -17,5 +17,6 @@ description: Use when a spec or the requirements for a change with several steps
 - Order the tasks as vertical slices where you can. Sequence a wide refactor as expand, migrate, contract. Task size still follows "Task Right-Sizing" of file 1.
 - "Global Constraints" always names the repo's proof command, and the last task runs it.
 - At the handoff, recommend the subagent method whenever a subagent tool exists. Both methods use the skill `executing-plans`.
+- In the plan header and the handoff, name our skill `executing-plans`. Never write the upstream names `superpowers:subagent-driven-development` or `superpowers:executing-plans` into a plan.
 
 Where an upstream file names another skill, use `/home/myasonik/Workspace/absentee/skills/NAMES.md`.

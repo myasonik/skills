@@ -12,6 +12,8 @@ description: Use when the work on a branch is done and must be merged, pushed, d
 
 ## Our changes
 
+Before any merge or pull request of a branch that changes behavior (code, config, a script, a skill; not only docs), run the skill `requesting-code-review` on the whole branch. Skip it only when a review already approved the current diff, for example the final review of `executing-plans`.
+
 Finish by the work mode of the repo (`~/.codex/AGENTS.md`):
 
 The base is the branch that Step 3 found: `main` in every absentee repo, `master` in camellia-fe and camellia-be.

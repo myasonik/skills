@@ -16,14 +16,12 @@ A review has two seats. Seat A is an Opus subagent. Seat B is the Codex Sol loop
 
 ## Our changes
 
-- The repo's `AGENTS.md` wins on which seats run and on who decides.
+- The repo's `AGENTS.md` wins on who decides.
 - The base is the merge base from sol-loop section "1. Scope". Never use `HEAD~1`.
 - Before any seat, run the proof command. Send no red code.
 - Severity: Critical = blocker, Important = should, Minor = nit. A security, data-loss, auth, or state finding on any path is a blocker. Every other rare path is a nit.
-- Seats by work mode:
-  - Product: A, then B. B is the reviewer of record.
-  - Absentee: B for a behavior change that merges to `main`. A when no route runs Sol.
-  - High-touch: A, and offer B to the owner.
+- Every review runs seat A, then seat B, in every work mode (the owner, 2026-11-21: "Always run this way"). B gives the final verdict. Fix A's findings before B starts, so B reviews the fixed diff.
+- If no route runs Sol, say so in the report. A's review alone is not approval.
 - "sol loop" from the user runs only seat B.
 - Answer the findings with the skill `receiving-code-review`.
 - Where an upstream file says "the user decides" or "stop and ask", the work mode decides. When the agent decides, it writes "Ruling:" and the reason in the ledger, then continues.

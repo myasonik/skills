@@ -11,9 +11,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 VENDOR = ROOT / "vendor"
 NAMES = ROOT / "NAMES.md"
-VENDOR_PATH = re.compile(re.escape(str(VENDOR)) + r"/[^`\s]+")
+# Skills name the canonical checkout. A worktree (the monthly job's update branch) checks its own copy.
+CANON = "/home/myasonik/Workspace/absentee/skills"
+VENDOR_PATH = re.compile(re.escape(CANON) + r"/vendor/[^`\s]+")
 QUOTED = re.compile(r'"([^"]+)"')
-LAST_LINE = f"Where an upstream file names another skill, use `{NAMES}`."
+LAST_LINE = f"Where an upstream file names another skill, use `{CANON}/NAMES.md`."
 # Claude Code built-in skills and Codex system skills. A user skill with one of these names hides or loses to it.
 RESERVED = {"code-review", "simplify", "init", "security-review", "loop", "schedule", "run", "review",
             "imagegen", "openai-docs", "review-agent", "skill-creator", "skill-installer"}
@@ -63,7 +65,8 @@ def references():
             # Every double-quoted text on a line with one vendor path names a heading of that file.
             sections = QUOTED.findall(re.sub(r"`[^`]*`", "", line))
             for p in paths:
-                out.append((skill.name, n, p.rstrip(".,;:)"), sections if len(paths) == 1 or not sections else None))
+                local = str(ROOT) + p.rstrip(".,;:)")[len(CANON):]
+                out.append((skill.name, n, local, sections if len(paths) == 1 or not sections else None))
     return out
 
 

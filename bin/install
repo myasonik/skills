@@ -3,6 +3,10 @@
 # Removes a link into this repo whose skill no longer exists. Safe to run again.
 set -e
 root="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+canon=/home/myasonik/Workspace/absentee/skills
+if [ "$root" != "$canon" ]; then
+  echo "run $canon/bin/install: the links must point at the main checkout, not at $root" >&2; exit 1
+fi
 for dir in "$HOME/.claude/skills" "$HOME/.codex/skills"; do
   mkdir -p "$dir"
   for link in "$dir"/*; do

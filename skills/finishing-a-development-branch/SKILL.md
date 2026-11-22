@@ -14,12 +14,14 @@ description: Use when the work on a branch is done and must be merged, pushed, d
 
 Finish by the work mode of the repo (`~/.codex/AGENTS.md`):
 
-- Absentee: in the worktree, run `git merge main`, then the proof command. Continue only if `git -C <main checkout> status --porcelain` prints nothing and that checkout is on `main`. Then run `git -C <main checkout> merge --ff-only <branch>`, push, deploy, and read the health output.
+The base is the branch that Step 3 found: `main` in every absentee repo, `master` in camellia-fe and camellia-be.
+
+- Absentee: in the worktree, run `git merge <base>`, then the proof command. Continue only if `git -C <main checkout> status --porcelain` prints nothing and that checkout is on `<base>`. Then run `git -C <main checkout> merge --ff-only <branch>`, push, deploy, and read the health output.
 - High-touch: the same local merge. Push only after the owner says "push".
 - Product (camellia): the repo's `AGENTS.md`, section "Pull requests".
 
 Never remove the worktree or delete the branch of a T3 thread. The thread's next turn runs in that folder.
 
-On a conflict: read each side's commits with `git log --oneline main...HEAD -- <file>`. Keep both intents. Where they clash, the goal of the merge decides, and you name what you dropped. Add no behavior that neither side had, except a migration renumbered to the next free number. Run the checks, then commit.
+On a conflict: read each side's commits with `git log --oneline <base>...HEAD -- <file>`. Keep both intents. Where they clash, the goal of the merge decides, and you name what you dropped. Add no behavior that neither side had, except a migration renumbered to the next free number. Run the checks, then commit.
 
 Where an upstream file names another skill, use `/home/myasonik/Workspace/absentee/skills/NAMES.md`.

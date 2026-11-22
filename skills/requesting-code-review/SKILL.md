@@ -21,7 +21,6 @@ A review has two seats. Seat A is an Opus subagent. Seat B is the Codex Sol loop
 - Before any seat, run the proof command. Send no red code.
 - Severity: Critical = blocker, Important = should, Minor = nit. A security, data-loss, auth, or state finding on any path is a blocker. Every other rare path is a nit.
 - Every review runs seat A, then seat B, in every work mode (the owner, 2026-11-21: "Always run this way"). B gives the final verdict. Fix A's findings before B starts, so B reviews the fixed diff.
-- A repo whose `AGENTS.md` names its own review seats wins. camellia runs only `sol-loop` (the owner's decision of 2026-11-13).
 - If no route runs Sol, say so in the report. A's review alone is not approval.
 - "sol loop" from the user runs only seat B.
 - Answer the findings with the skill `receiving-code-review`.

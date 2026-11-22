@@ -5,7 +5,7 @@ The skill set of Claude Code and Codex on devbox. It merges the best of `obra/su
 ## How an agent gets a skill
 
 1. `bin/install` links each folder in `skills/` into `~/.claude/skills/` and `~/.codex/skills/`.
-2. Each agent lists the skill by its description. The section "Skills" of `~/.codex/AGENTS.md` tells both agents to use a matching skill first.
+2. Each agent lists the skill by its description and starts it when a task matches. That is the harness's own behavior; no rule or hook pushes it.
 3. The skill names upstream files under `vendor/` by absolute path and exact heading. The agent reads them, then applies the skill's own changes, which win.
 
 ## Files in this folder
@@ -49,7 +49,7 @@ Where an upstream file names another skill, use `/home/myasonik/Workspace/absent
 ## Parts outside this folder
 
 - The links in `~/.claude/skills/` and `~/.codex/skills/`.
-- The section "Skills" in `~/.codex/AGENTS.md`, which `~/.claude/CLAUDE.md` imports.
+- The section "Skills" in `~/.codex/AGENTS.md`: where the set lives, and the rule for old `superpowers:` and `mattpocock-skills:` names.
 - The monthly maintenance step in `/home/myasonik/Workspace/absentee/maintenance/monthly.md`.
 - The skill paths in `/home/myasonik/Workspace/absentee/bin/maintenance` (Codex fix threads).
 
@@ -57,7 +57,7 @@ Where an upstream file names another skill, use `/home/myasonik/Workspace/absent
 
 - A committed copy, not links to GitHub: the agents read it with no network, Codex's sandbox can read it, and each update is a reviewable diff.
 - Release tags, not `main`, for superpowers and mattpocock-skills. tstack has no tags, so it follows `main`.
-- No SessionStart hook. `~/.codex/AGENTS.md` reaches both agents, and Codex has no hooks.
+- No SessionStart hook and no "always check the skills" rule. Both harnesses list each skill's description and start a matching skill by themselves. The superpowers hook added a forceful reminder; the owner judged it an anti-pattern on 2026-11-21. If skill use drops, look at the descriptions first.
 
 ## Common commands
 

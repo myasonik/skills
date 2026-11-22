@@ -88,7 +88,7 @@ Python `unittest`, no network. It fails when:
 
 ### Session start
 
-The superpowers plugin injects `using-superpowers` at every Claude Code start. That hook drives most skill use: brainstorming ran 127 times and writing-plans 133 times in 30 days. We add a section "Skills" to `~/.codex/AGENTS.md` instead of a hook. `~/.claude/CLAUDE.md` imports that file, so one text reaches both agents, and Codex has no hooks.
+The superpowers plugin injected `using-superpowers` at every Claude Code start. We add no hook and no rule in its place. Both harnesses list each skill's description and start a matching skill by themselves. On 2026-11-21 the owner called a rule that repeats this behavior an anti-pattern. `~/.codex/AGENTS.md` keeps only two facts: where the set lives, and how old names map. Unverified: whether skill use drops without the forceful reminder. The fix for a skill that does not fire is its description.
 
 ### Maintenance
 
@@ -117,7 +117,7 @@ A new step in `maintenance/monthly.md`:
 
 1. Build the repo, run `bin/test`, and run `bin/install`.
 2. Check that a fresh `claude -p` and a fresh `codex exec` list our skills.
-3. Add the section "Skills" to `~/.codex/AGENTS.md`.
+3. Add the section "Skills" to `~/.codex/AGENTS.md` (two facts: location and old names).
 4. Uninstall both plugins.
 5. Update the consumers, run `check` and the absentee tests.
 

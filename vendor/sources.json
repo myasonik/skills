@@ -1,0 +1,42 @@
+{
+  "sources": [
+    {
+      "name": "superpowers",
+      "repo": "obra/superpowers",
+      "track": "tag",
+      "paths": [
+        "skills",
+        "hooks",
+        "LICENSE",
+        "RELEASE-NOTES.md"
+      ],
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "at": "v7.0.2"
+    },
+    {
+      "name": "mattpocock-skills",
+      "repo": "mattpocock/skills",
+      "track": "tag",
+      "paths": [
+        "skills",
+        "docs",
+        "LICENSE",
+        "CHANGELOG.md"
+      ],
+      "commit": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+      "at": "v1.3.2"
+    },
+    {
+      "name": "tstack",
+      "repo": "t3dotgg/tstack",
+      "track": "branch",
+      "ref": "main",
+      "paths": [
+        "skills",
+        "LICENSE"
+      ],
+      "commit": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+      "at": "main"
+    }
+  ]
+}

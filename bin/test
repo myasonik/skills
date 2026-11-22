@@ -1,0 +1,17 @@
+#!/bin/sh
+# The proof command: checks every skill against vendor/, with no network.
+# bin/test --refs prints which of our skills read each upstream file.
+set -e
+cd "$(dirname "$(readlink -f "$0")")/.."
+if [ "$1" = "--refs" ]; then
+  exec python3 -I -c '
+import sys; sys.path.insert(0, ".")
+from tests.test_skills import references
+by = {}
+for skill, _, path, sections in references():
+    by.setdefault(path, set()).add(skill)
+for path in sorted(by):
+    print(path, " ".join(sorted(by[path])))
+'
+fi
+exec python3 -I -m unittest discover -s tests -t . "$@"

@@ -152,11 +152,14 @@ class Skills(unittest.TestCase):
         self.assertEqual(len(ours), 2, "requesting-code-review: no section 'Our changes'")
         rule = [l for l in ours[1].splitlines() if "`{ reasoningEffort: 'high' }`" in l]
         self.assertEqual(len(rule), 1, "requesting-code-review: one rule must pass `{ reasoningEffort: 'high' }`")
-        for needed in ("`target.options`", "`delegate_task`", "every round", '"sol loop"', "ledger",
-                       '"Make sure sol reviews always run in high effort"', '"2. Start Sol"'):
+        for needed in ("`target.options`", "`delegate_task`", "every round", '"sol loop"',
+                       '"Make sure sol reviews always run in high effort"', '"2. Start Sol"', '"4. Next round"'):
             self.assertIn(needed, rule[0], f"requesting-code-review: the effort rule lost {needed}")
-        sol = VENDOR / "tstack" / "skills" / "sol-loop" / "SKILL.md"
-        self.assertIn("2. Start Sol", headings(sol), "sol-loop renamed the section that the effort rule names")
+        self.assertTrue(any(l.startswith("- Record the effort in the ledger") for l in ours[1].splitlines()),
+                        "requesting-code-review: no rule records the effort in the ledger")
+        found = headings(VENDOR / "tstack" / "skills" / "sol-loop" / "SKILL.md")
+        for section in ("2. Start Sol", "4. Next round"):
+            self.assertIn(section, found, f"sol-loop renamed {section!r}, which the effort rule names")
 
     def test_sources_present(self):
         for source in json.loads((VENDOR / "sources.json").read_text())["sources"]:

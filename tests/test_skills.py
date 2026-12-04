@@ -143,6 +143,21 @@ class Skills(unittest.TestCase):
         for skill in our_skills():
             self.assertIn(skill.name, used, f"{skill.name} names no upstream file")
 
+    def test_sol_review_runs_at_high_effort(self):
+        """The owner, 2026-12-04: "Make sure sol reviews always run in high effort"."""
+        text = (SKILLS / "requesting-code-review" / "SKILL.md").read_text()
+        # "sol loop" from the user must still reach this skill, so its rule covers seat B alone too.
+        self.assertIn('"sol loop"', frontmatter(text).get("description", "").replace("'", '"'))
+        ours = text.split("\n## Our changes\n", 1)
+        self.assertEqual(len(ours), 2, "requesting-code-review: no section 'Our changes'")
+        rule = [l for l in ours[1].splitlines() if "`{ reasoningEffort: 'high' }`" in l]
+        self.assertEqual(len(rule), 1, "requesting-code-review: one rule must pass `{ reasoningEffort: 'high' }`")
+        for needed in ("`target.options`", "`delegate_task`", "every round", '"sol loop"', "ledger",
+                       '"Make sure sol reviews always run in high effort"', '"2. Start Sol"'):
+            self.assertIn(needed, rule[0], f"requesting-code-review: the effort rule lost {needed}")
+        sol = VENDOR / "tstack" / "skills" / "sol-loop" / "SKILL.md"
+        self.assertIn("2. Start Sol", headings(sol), "sol-loop renamed the section that the effort rule names")
+
     def test_sources_present(self):
         for source in json.loads((VENDOR / "sources.json").read_text())["sources"]:
             self.assertTrue(source.get("commit"), f"{source['name']}: no commit; run bin/update-vendor")

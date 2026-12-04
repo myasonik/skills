@@ -23,6 +23,7 @@ A review has two seats. Seat A is an Opus subagent. Seat B is the Codex Sol loop
 - Every review runs seat A, then seat B, in every work mode (the owner, 2026-11-21: "Always run this way"). B gives the final verdict. Fix A's findings before B starts, so B reviews the fixed diff.
 - If no route runs Sol, say so in the report. A's review alone is not approval.
 - "sol loop" from the user runs only seat B.
+- Seat B runs at effort high: every Sol reviewer, every round, every work mode, "sol loop" too (the owner, 2026-12-04: "Make sure sol reviews always run in high effort"). Pass `target.options` `{ reasoningEffort: 'high' }` to each `delegate_task` of sol-loop section "2. Start Sol". Without it, the child gets the model's default: `gpt-6.1-sol` ran at `low` on 2026-12-04. Outside T3, start the native Sol subagent at high. Record the effort in the ledger, from the `options` that `delegate_task` returns.
 - Answer the findings with the skill `receiving-code-review`.
 - Where an upstream file says "the user decides" or "stop and ask", the work mode decides. When the agent decides, it writes "Ruling:" and the reason in the ledger, then continues.
 - In an absentee project, a declined nit that is worth doing goes to `PLANNED.md`.

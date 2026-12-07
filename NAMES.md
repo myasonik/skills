@@ -60,6 +60,7 @@ An upstream file, a spec, or a plan can name a skill of superpowers, mattpocock-
 | mattpocock-skills:wait-what | wait-what |
 | mattpocock-skills:writing-for-agents | writing-for-agents |
 | tstack:babysit-pr | dropped: only camellia merges through pull requests, and its AGENTS.md holds that loop |
+| tstack:catch-up | dropped: it closes a thread's pull requests and posts handoff comments to teammates; no repo here has teammates, and a public post needs the owner's yes to its text |
 | tstack:council | dropped: a review by three providers that the user starts by name; the owner asked only for sol-loop, and `requesting-code-review` holds the review seats |
 | tstack:file-pr | pr |
 | tstack:full-send | dropped: assumes a GitHub merge gate that only camellia uses |

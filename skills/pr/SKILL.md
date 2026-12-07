@@ -8,7 +8,7 @@ description: Use when you write the title or the body of a pull request.
 ## Read and follow
 
 1. `/home/myasonik/Workspace/absentee/skills/vendor/mattpocock-skills/skills/engineering/pr/SKILL.md`, the whole file.
-2. `/home/myasonik/Workspace/absentee/skills/vendor/tstack/skills/file-pr/SKILL.md`, for the title and the checks before you open the pull request. Skip its attribution line.
+2. `/home/myasonik/Workspace/absentee/skills/vendor/tstack/skills/file-pr/SKILL.md`, for the title and the checks before you open the pull request. Skip its paragraph that ends the description with the model name and harness.
 
 ## Our changes
 

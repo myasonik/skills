@@ -1,6 +1,6 @@
 # skills
 
-The skill set of Claude Code and Codex on devbox. It merges the best of `obra/superpowers`, `mattpocock/skills`, and the `sol-loop` skill of `t3dotgg/tstack`. It replaced the superpowers and mattpocock-skills plugins on 2026-11-21. Design: `docs/superpowers/specs/2026-11-21-merged-skills-design.md`.
+The skill set of Claude Code and Codex on devbox. It merges the best of `obra/superpowers`, `mattpocock/skills`, and the `sol-loop` skill of `t3dotgg/tstack`. The skill `prototype` also reads the shape step of `pbakaus/impeccable`. It replaced the superpowers and mattpocock-skills plugins on 2026-11-21. Design: `docs/superpowers/specs/2026-11-21-merged-skills-design.md`.
 
 ## How an agent gets a skill
 
@@ -58,6 +58,7 @@ Where an upstream file names another skill, use `/home/myasonik/Workspace/absent
 - Public since 2026-12-08, so that the owner can show the skill set. It is for reading, not for installing: the skills name files by absolute paths on devbox, and they stay that way (the owner's choice).
 - A committed copy, not links to GitHub: the agents read it with no network, Codex's sandbox can read it, and each update is a reviewable diff.
 - Release tags, not `main`, for superpowers and mattpocock-skills. tstack has no tags, so it follows `main`.
+- impeccable tags its skill releases `skill-vX.Y.Z`, so its source sets `"tag_prefix": "skill-"`. The vendor copy holds only `skill/reference/shape.md`, with `LICENSE` and `NOTICE.md`. Claude Code has the whole impeccable plugin, but Codex has none, so both agents read shape from this copy (2026-12-08).
 - No SessionStart hook and no "always check the skills" rule. Both harnesses list each skill's description and start a matching skill by themselves. The superpowers hook added a forceful reminder; the owner judged it an anti-pattern on 2026-11-21. If skill use drops, look at the descriptions first.
 
 ## Common commands

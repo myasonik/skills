@@ -37,6 +37,19 @@
       ],
       "commit": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
       "at": "main"
+    },
+    {
+      "name": "impeccable",
+      "repo": "pbakaus/impeccable",
+      "track": "tag",
+      "tag_prefix": "skill-",
+      "paths": [
+        "skill/reference/shape.md",
+        "LICENSE",
+        "NOTICE.md"
+      ],
+      "commit": "a4be6920a90d3ae8ac2e25fbc8e8395e99bbb329",
+      "at": "skill-v4.13.5"
     }
   ]
 }

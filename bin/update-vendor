@@ -3,7 +3,8 @@
 
 Usage: bin/update-vendor [--check]
 
-A source with "track": "tag" follows its newest release tag (vX.Y.Z). A source with
+A source with "track": "tag" follows its newest release tag (vX.Y.Z, or
+<tag_prefix>vX.Y.Z when the source sets "tag_prefix"). A source with
 "track": "branch" follows the head of "ref". The script copies only the listed "paths",
 writes the new commit and ref into sources.json, and prints each source that changed.
 --check prints what an update would change and writes nothing.
@@ -19,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VENDOR = ROOT / "vendor"
 SOURCES = VENDOR / "sources.json"
-TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
+TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")  # after the source's "tag_prefix", if any
 
 
 def git(*args, cwd=None):
@@ -34,13 +35,14 @@ def newest(source):
         for line in git("ls-remote", "--tags", "--refs", url).splitlines():
             sha, ref = line.split("\t")
             name = ref.removeprefix("refs/tags/")
-            m = TAG.match(name)
+            prefix = source.get("tag_prefix", "")
+            m = TAG.match(name[len(prefix):]) if name.startswith(prefix) else None
             if m:
                 key = tuple(int(x) for x in m.groups())
                 if best is None or key > best[0]:
                     best = (key, name, sha)
         if best is None:
-            sys.exit(f"{source['name']}: no vX.Y.Z tag at {url}")
+            sys.exit(f"{source['name']}: no {source.get('tag_prefix', '')}vX.Y.Z tag at {url}")
         return best[1], best[2]
     line = git("ls-remote", url, f"refs/heads/{source['ref']}").strip()
     if not line:

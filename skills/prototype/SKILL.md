@@ -17,7 +17,7 @@ description: Use when a design question needs running code to settle it, such as
 Both kinds of prototype:
 
 - Build a prototype only after a yes. The work mode decides who says it. In an absentee project, a UI prototype is part of the owner's UX approval, and a logic prototype needs no approval.
-- Work in the T3 thread's worktree on a branch `prototype/<name>`, never in a live checkout. After the last screenshot, commit the prototype on that branch, then check out the thread's branch again. Write the brief, the screenshots, and the verdict on the thread's branch only.
+- Work in the T3 thread's worktree on a branch `prototype/<name>`, never in a live checkout. After the last screenshot, commit the prototype on that branch, push the branch, then check out the thread's branch again. Write the brief, the screenshots, and the verdict on the thread's branch only.
 - Record the verdict in the design spec, not in an issue, with the prototype's branch and commit. With no design spec, the commit message of the record holds them.
 - To keep prototype code is a new request. It goes back through the skill `brainstorming`.
 - Show a logic prototype's HTML with T3 `html_render`.

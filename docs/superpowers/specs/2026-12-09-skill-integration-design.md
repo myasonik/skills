@@ -17,7 +17,7 @@ Why: each skill came from one of three upstream sets, and impeccable is a fourth
 - Implementer subagents got a brief with no name of our test skills.
 - Seat B's brief told Sol to flag low-value tests, and our rule gives each fix one test.
 - Four repos keep their glossary in `CONTEXT.md`, and only `domain-modeling` knew.
-- Three upstream lines pointed nowhere: the tracker doc of `wayfinder`, the "model blurb" of sol-loop, and the pre-commit finding of `retro`.
+- Two upstream lines pointed nowhere: the tracker doc of `wayfinder` and the "model blurb" of sol-loop. One conflicted with our setup: `retro` reports a repo with no pre-commit hook and no CI job.
 
 The review also named ten more faults at the hand-offs. Their control runs showed none of them (see "Process branch"), so they got no rule.
 
@@ -53,9 +53,9 @@ Measured on 2026-12-09, plugin 4.13.1, not signed in: the dealer makes one call 
 Each planned rule first got a control: 2 runs of its situation on the old text. A rule stayed only when the control showed its fault.
 
 9. **Implementer briefs** name `test-driven-development`, `verification-before-completion`, and the proof command. Control: 0 of 2 briefs named a skill. New text: 5 of 5.
-10. **Seat B's brief** states our test rule: "Each fix in this repo gets one test that fails without the fix. Do not flag such a test as low-value." Control: 0 of 2. New text: 5 of 5.
-11. **Glossary.** One rule in `~/.codex/AGENTS.md`, which every agent loads in every repo: a repo with `CONTEXT.md` and no `GLOSSARY.md` uses `CONTEXT.md`. The bullet left `domain-modeling`. Control: 1 of 2 runs of `test-driven-development` skipped `CONTEXT.md`. With the rule: 3 of 3 read it. `NAMES.md` maps skill names, and no agent opens it for a file name.
-12. **Pointers**, which need no micro-test: `wayfinder` names upstream's GitHub tracker doc; `finishing-a-development-branch` names `pr`; `pr` puts Sol's line above the attribution lines; `retro` does not report a missing pre-commit hook.
+10. **Seat B's brief** states our test rule: "In this repo, each bug fix and each fix for a review finding gets one test that fails without it. Do not flag such a test as low-value." Control: 0 of 2. New text: 5 of 5, on the first wording ("Each fix in this repo ..."), which the Opus review narrowed.
+11. **Glossary.** One rule in `~/.codex/AGENTS.md`, which every agent loads in every repo: a repo with `CONTEXT.md` and no `GLOSSARY.md` uses `CONTEXT.md`. The bullet left `domain-modeling`. Control: 1 of 2 runs of `test-driven-development` skipped `CONTEXT.md`. With the rule: 5 of 5 read it. `NAMES.md` maps skill names, and no agent opens it for a file name.
+12. **Pointers**, which need no micro-test: `wayfinder` names upstream's GitHub tracker doc; `finishing-a-development-branch` names `pr`; `pr` puts Sol's line above the attribution lines, only after an approval; `retro` does not report a missing pre-commit hook or CI job, and still reports a check that the proof command leaves out.
 
 Cut, because 2 of 2 control runs already did the right thing with the old text:
 

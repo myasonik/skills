@@ -12,8 +12,8 @@ disable-model-invocation: true
 
 ## Our changes
 
-- The tracker is GitHub, through `gh`: native sub-issues and blocking links. Labels: `wayfinder:map`, `wayfinder:research`, `wayfinder:prototype`, `wayfinder:grilling`, `wayfinder:task`. Skip every step about `setup-matt-pocock-skills`.
-- The tracker doc is `/home/myasonik/Workspace/absentee/skills/vendor/mattpocock-skills/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md`, sections "Conventions" and "Wayfinding operations".
+- The tracker is GitHub, through `gh`: native sub-issues and blocking links. Labels: `wayfinder:map`, `wayfinder:research`, `wayfinder:prototype`, `wayfinder:grilling`, `wayfinder:task`. Run no setup: ignore every instruction to run `setup-matt-pocock-skills`.
+- The tracker doc that upstream asks for is `/home/myasonik/Workspace/absentee/skills/vendor/mattpocock-skills/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md`, sections "Conventions" and "Wayfinding operations".
 - A ticket is HITL when it holds a UX decision or a decision that the repo's `AGENTS.md` keeps for the owner. Every other ticket is AFK.
 - At the destination, write the spec and use the skill `writing-plans`. If the repo plans build work on issues, write the tickets with `/home/myasonik/Workspace/absentee/skills/vendor/mattpocock-skills/skills/engineering/to-tickets/SKILL.md`, section "3. Draft vertical slices" and its block "<issue-template>".
 

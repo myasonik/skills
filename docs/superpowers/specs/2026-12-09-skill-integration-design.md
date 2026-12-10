@@ -44,7 +44,7 @@ The review also named ten more faults at the hand-offs. Their control runs showe
 5. **`executing-plans`.** The brief of a screen task names the skill `impeccable`, the route, and the design doc.
 6. **`verification-before-completion`.** A UI change needs a clean detector run.
 7. **`requesting-code-review`.** A branch that adds or reshapes a screen gets impeccable's `audit` before seat A.
-8. **The gates table of the absentee `AGENTS.md`.** impeccable's questions come in a plain reply and skip what the thread, the spec, or the surface brief answers. `live`, `generate`, a comp-led build, and the decision page need a browser page on devbox that the owner cannot open, so no agent starts them.
+8. **The gates table of the absentee `AGENTS.md`.** impeccable's questions come in a plain reply and skip what the thread, the spec, or the surface brief answers. `live`, `generate`, and the decision page (`serve-question`) need a browser page on devbox that the owner cannot open, so no agent starts them: the cards go through `html_preview` and `html_render`. Control: 1 of 3 runs on the old row served the decision page and gave the owner its devbox address. New row: 0 of 7. Only `audit`, the detector, and `doctor` run with no owner. The first draft also banned a comp-led build; the Opus review showed that its reason was wrong (it needs image generation, not a served page), so the ban went.
 
 Measured on 2026-12-09, plugin 4.13.1, not signed in: the dealer makes one call to `impeccable.style` and sends 570 bytes, the TLS handshake included, so no project file fits in it. The report save of `audit`, the detector, and the context load make no call.
 

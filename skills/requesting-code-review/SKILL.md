@@ -26,7 +26,7 @@ A review has two seats. Seat A is an Opus subagent. Seat B is the Codex Sol loop
 - "sol loop" from the user runs only seat B.
 - Seat B runs at effort high: every Sol reviewer, every round, every work mode, "sol loop" too (the owner, 2026-12-04: "Make sure sol reviews always run in high effort"). Pass `target.options` `{ reasoningEffort: 'high' }` to each `delegate_task` of sol-loop sections "2. Start Sol" and "4. Next round". Without it, the child gets the model's default: `gpt-6.1-sol` ran at `low` on 2026-12-04. Outside T3, set high on the route you use; if it cannot set an effort, say so in the ledger and the report.
 - Record the effort in the ledger from the `options` that `delegate_task` returns. They count as verified for sol-loop's `on <effort>`: on 2026-12-04 the child's Codex session file showed the effort that `options` named.
-- Add one line to seat B's round 1 brief: "In this repo, each bug fix and each fix for a review finding gets one test that fails without it. Do not flag such a test as low-value."
+- Add one line to seat B's round 1 brief: "In this repo, each fix to code gets one test that fails without it, and a fix to prose gets none. Do not flag such a test as low-value, and ask for no test of prose."
 - Answer the findings with the skill `receiving-code-review`.
 - Where an upstream file says "the user decides" or "stop and ask", the work mode decides. When the agent decides, it writes "Ruling:" and the reason in the ledger, then continues.
 - In an absentee project, a declined nit that is worth doing goes to `PLANNED.md`.

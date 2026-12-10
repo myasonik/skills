@@ -20,8 +20,9 @@ def fake_launcher(home, version):
     folder = home / ".claude/plugins/cache/impeccable/impeccable" / version / "skills/impeccable/scripts"
     folder.mkdir(parents=True)
     launcher = folder / "impeccable"
-    launcher.write_text(f'#!/bin/sh\necho "{version} $*"\n')
+    launcher.write_text(f'#!/bin/sh\necho "{version}"\nprintf "%s\\n" "$@"\n')
     launcher.chmod(0o755)
+    return folder.parents[2]
 
 
 class Wrapper(unittest.TestCase):
@@ -32,7 +33,15 @@ class Wrapper(unittest.TestCase):
                 fake_launcher(home, version)
             out = run(home, "detect", "--json", "a b.svelte")
             self.assertEqual(out.returncode, 0, out.stderr)
-            self.assertEqual(out.stdout.strip(), "4.13.1 detect --json a b.svelte")
+            self.assertEqual(out.stdout.splitlines(), ["4.13.1", "detect", "--json", "a b.svelte"])
+
+    def test_skips_a_version_that_claude_code_no_longer_uses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            fake_launcher(home, "4.13.1")
+            (fake_launcher(home, "4.14.0") / ".orphaned_at").write_text("1796000000000")
+            out = run(home, "detect")
+            self.assertEqual(out.stdout.splitlines(), ["4.13.1", "detect"])
 
     def test_keeps_the_exit_code_of_the_cli(self):
         with tempfile.TemporaryDirectory() as tmp:

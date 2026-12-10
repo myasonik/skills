@@ -17,7 +17,7 @@ description: Use when you write the title or the body of a pull request.
 - The summary opens with the problem in one sentence.
 - Evidence is pasted command output or a screenshot.
 - Search the title and the body for secrets before you send them.
-- End the body with the attribution lines that the harness gives.
+- End the body with the attribution lines that the harness gives. The line "Reviewed with sol-loop: ..." of the skill `requesting-code-review` goes directly above them.
 - The repo's `AGENTS.md` decides draft or ready.
 
 Where an upstream file names another skill, use `/home/myasonik/Workspace/absentee/skills/NAMES.md`.

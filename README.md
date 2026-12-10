@@ -50,7 +50,7 @@ Where an upstream file names another skill, use `/home/myasonik/Workspace/absent
 ## Parts outside this folder
 
 - The links in `~/.claude/skills/` and `~/.codex/skills/`.
-- The section "Skills" in `~/.codex/AGENTS.md`: where the set lives. No repo outside `vendor/` uses an old skill name; `absentee/check` reports one in an absentee repo.
+- The section "Skills" in `~/.codex/AGENTS.md`: where the set lives, and the rule for a repo whose glossary is `CONTEXT.md`. No repo outside `vendor/` uses an old skill name; `absentee/check` reports one in an absentee repo.
 - The monthly maintenance step in `/home/myasonik/Workspace/absentee/maintenance/monthly.md`.
 - The skill paths in `/home/myasonik/Workspace/absentee/bin/maintenance` (Codex fix threads).
 

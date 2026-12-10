@@ -13,6 +13,7 @@ disable-model-invocation: true
 ## Our changes
 
 - Every finding cites `path:line` or a transcript line.
+- A repo with a proof command has its guardrail: the agent runs it before each commit. A missing pre-commit hook or CI job is not a finding.
 - A mistake that a tool can catch becomes a check: a test, a lint rule, a `check` rule, or a hook. Prose is the last resort.
 - A lesson goes where "Where a rule goes" in `~/.codex/AGENTS.md` says.
 

@@ -20,7 +20,7 @@ The base is the branch that Step 3 found: `main` in every absentee repo, `master
 
 - Absentee: in the worktree, run `git merge <base>`, then the proof command. Continue only if `git -C <main checkout> status --porcelain` prints nothing and that checkout is on `<base>`. Then run `git -C <main checkout> merge --ff-only <branch>`, push, deploy, and read the health output.
 - High-touch: the same local merge. Push only after the owner says "push".
-- Product (camellia): the repo's `AGENTS.md`, section "Pull requests".
+- Product (camellia): the repo's `AGENTS.md`, section "Pull requests". Write the title and the body with the skill `pr`.
 
 Never remove the worktree or delete the branch of a T3 thread. The thread's next turn runs in that folder.
 

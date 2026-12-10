@@ -16,6 +16,7 @@ description: Use when you carry out a written implementation plan, with subagent
 - The worktree is the T3 thread's worktree. Never remove it.
 - Dispatch with the Claude Agent tool and an explicit `model`: an implementer and a task reviewer get `sonnet` or better, and seat A of the final review gets `opus`. For a Codex worker, use T3 `delegate_task` with `reasoningEffort` high. When a subagent cannot be resumed, use the fresh-implementer fallback in `fix-loop.md`.
 - Skip the cost-saving model downgrades of "Model Selection" in file 1. The owner does not change how work runs because of plan limits.
+- A task that adds or changes a screen: its implementer brief names the skill `impeccable`, the route, and the design doc. The brief says that the design doc and the route's surface brief are settled, and that a question they leave open comes back to you, not to the owner.
 - A ruling that the repo's `AGENTS.md` keeps for the owner is one more reason to stop.
 - The final review is the skill `requesting-code-review` on the whole branch: both seats, with `code-reviewer.md` as seat A's brief. Also run the proof command and paste its result into the ledger.
 - At the end, list "Rulings I made" in the final reply, then use the skill `finishing-a-development-branch`.

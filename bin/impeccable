@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs the impeccable CLI of the newest Claude Code plugin on this machine.
+# The plugin's folder name holds its version, so no fixed path lasts through a
+# plugin update. The skills call this script, and so can an agent with no
+# impeccable skill (Codex, a `claude -p` job).
+set -eu
+newest=$(ls -d "$HOME"/.claude/plugins/cache/impeccable/impeccable/*/skills/impeccable/scripts/impeccable 2>/dev/null | sort -V | tail -n 1)
+if [ -z "$newest" ]; then
+  echo "impeccable: the Claude Code plugin is not installed under $HOME/.claude/plugins/cache" >&2
+  exit 127
+fi
+exec "$newest" "$@"

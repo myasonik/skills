@@ -19,6 +19,7 @@ A review has two seats. Seat A is an Opus subagent. Seat B is the Codex Sol loop
 - The repo's `AGENTS.md` wins on who decides.
 - The base is the merge base from sol-loop section "1. Scope". Never use `HEAD~1`.
 - Before any seat, run the proof command. Send no red code.
+- A branch that adds or reshapes a screen: before seat A, run `audit` of the skill `impeccable` on that screen. Fix its P0 and P1 findings; a P2 or P3 finding is a nit. A fix that changes the approved UX is a UX question, and the work mode decides who answers it. An agent with no impeccable skill runs only the detector of the skill `verification-before-completion`, and says so in the report.
 - Severity: Critical = blocker, Important = should, Minor = nit. A security, data-loss, auth, or state finding on any path is a blocker. Every other rare path is a nit.
 - Every review runs seat A, then seat B, in every work mode (the owner, 2026-11-21: "Always run this way"). B gives the final verdict. Fix A's findings before B starts, so B reviews the fixed diff.
 - If no route runs Sol, say so in the report. A's review alone is not approval.
